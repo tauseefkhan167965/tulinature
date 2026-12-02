@@ -26,6 +26,7 @@ export type Database = {
           price_paise: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -56,15 +57,16 @@ export type Database = {
           created_at: string
           display_name: string
           id: string
-          preferences: Json
+          preferences: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
           display_name?: string
           id: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -72,7 +74,7 @@ export type Database = {
           created_at?: string
           display_name?: string
           id?: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -83,6 +85,7 @@ export type Database = {
           claimed_user_id: string | null
           email: string
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string | null
           claimed_user_id?: string | null
@@ -102,6 +105,7 @@ export type Database = {
           updated_at: string
           upi_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           store_name?: string
@@ -122,6 +126,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -146,7 +151,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      register_initial_store_admin: { Args: never; Returns: boolean }
+      register_initial_store_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
