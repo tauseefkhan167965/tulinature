@@ -111,19 +111,30 @@ export function StoreAdmin() {
 
   useEffect(() => {
     let active = true;
-    void supabase.auth.getUser().then(async ({ data, error }) => {
-      if (!active) return;
-      if (error) {
-        setErrorMessage(error.message);
+    void (async () => {
+      try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (!active) return;
+        if (sessionError) throw sessionError;
+        if (!sessionData.session) {
+          setStatus("signed-out");
+          return;
+        }
+
+        const { data, error } = await supabase.auth.getUser();
+        if (!active) return;
+        if (error) throw error;
+        if (!data.user) {
+          setStatus("signed-out");
+          return;
+        }
+        await loadAccount(data.user);
+      } catch (error) {
+        if (!active) return;
+        setErrorMessage(error instanceof Error ? error.message : "The store could not be loaded.");
         setStatus("error");
-        return;
       }
-      if (!data.user) {
-        setStatus("signed-out");
-        return;
-      }
-      await loadAccount(data.user);
-    });
+    })();
     return () => {
       active = false;
     };
